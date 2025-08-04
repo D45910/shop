@@ -1,0 +1,24 @@
+{% include 'base.html' %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль {{ user['login'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+    <div class="profile-container">
+        <h1>Профіль: {{ user['login'] }}</h1>
+        <img src="{{ url_for('static', filename='uploads/' + (user['userImage'] or 'default.png')) }}" alt="Avatar">
+        <p><strong>Дата реєстрації:</strong> {{ user['registration_date'] }}</p>
+        <p><strong>Кількість завантажених ігор:</strong> {{ user['gamesDownloaded'] }}</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <label for="avatar">Виберіть аватарку:</label><br>
+            <input type="file" name="avatar" id="avatar"><br><br>
+            <button type="submit">Зберегти аватарку</button>
+        </form>
+    </div>
+</body>
+</html>

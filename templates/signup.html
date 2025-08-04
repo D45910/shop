@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+<body>
+    <form method="POST">
+        <h1>Реєстрація</h1>
+        <label for="login">Логін:</label>
+        <input type="text" id="login" name="login" required>
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" name="password" required>
+        <label for="confirm_password">Пітвердіть пароль:</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+        <button type="submit">Зареєструватися</button>
+    </form>
+</body>
+</html>

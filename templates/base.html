@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oil shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    <nav class="{% if session.get('login') %}logged-in{% else %}logged-out{% endif %}">
+        <img class="logo" src="{{ url_for('static', filename='icon.png') }}" alt="Logo">
+        <a class="nav-link" href="{{url_for('index')}}">Головна сторінка</a>
+        {% if session.get('login') %}
+            <a class="nav-link" href="{{url_for('profile')}}">{{session['login']}}</a>
+            <a class="nav-link" href="{{url_for('logout')}}">Вийти</a>
+        {% else %}
+            <a class="nav-link" href="{{url_for('login')}}">Ввійти</a>
+            <a class="nav-link" href="{{url_for('signup')}}">Реєстрація</a>
+        {% endif %}
+        <input class="search-box" type="text" id="search" placeholder="Пошук...">
+    </nav>
+</body>
+</html>

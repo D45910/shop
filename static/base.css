@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+nav {
+    background-color: #333;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-align: center;
+    font-size: 20px;
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: background-color 0.3s ease, font-size 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-link:hover {
+    font-size: 23px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 80px;
+    height: 80px;
+}
+
+.search-box {
+    padding: 5px;
+    font-size: 16px;
+    border: none;
+    border-radius: 15px;
+}
+
+button[type="button"] {
+    padding: 5px 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 3px;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="button"]:hover {
+    background-color: #575757;
+}
