@@ -9,13 +9,26 @@
 <body>
     <h1>{{ game['name'] }}</h1>
     <img src="{{ url_for('static', filename=game['image_url']) }}" alt="game">
+
     <p><strong>Розробник:</strong> {{ game['developer'] }}</p>
+
+    {% if game['release_date'] %}
+    <p><strong>Дата виходу:</strong> {{ game['release_date'] }}</p>
+    {% endif %}
+
     <p>{{ game['description'] }}</p>
+
     {% if session.get('login') %}
     <a href="{{ game['download_link'] }}">Скачати</a>
     {% else %}
     <br>
     <h3>Будь ласка ввійдіть або зареєструйтеся щоб скачати</h3>
     {% endif %}
+
+    {% if game['system_requirements'] %}
+    <h3>Системні вимоги:</h3>
+    <p class="system_r">{{ game['system_requirements'] }}</p>
+    {% endif %}
+
 </body>
 </html>

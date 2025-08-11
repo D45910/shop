@@ -18,8 +18,7 @@ def getConecton():
 def index():
     login = session.get('login')
     conn = getConecton()
-    games = conn.execute('SELECT * FROM games ORDER BY RANDOM() LIMIT 6').fetchall()
-    
+    games = conn.execute('SELECT * FROM games ORDER BY RANDOM() LIMIT 10').fetchall()
     conn.close()
     return render_template('index.html', login=login, games=games)
 
@@ -42,8 +41,6 @@ def login():
 def logout():
     session.pop('login', None)
     return redirect(url_for('index'))
-
-@app.route('/signup', methods=['GET', 'POST'])
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -73,26 +70,62 @@ def signup():
     
     return render_template('signup.html')
 
-@app.route('/profile', methods=['GET', 'POST'])
+@app.route('/profile', methods=['GET'])
 def profile():
     login = session.get('login')
+    if not login:
+        flash("Будь ласка, увійдіть у систему.")
+        return redirect(url_for('login'))
+
+    conn = getConecton()
+    user = conn.execute('SELECT * FROM users WHERE login = ?', (login,)).fetchone()
+    conn.close()
+
+    bg_image = user['profileBg'] if user['profileBg'] else 'default_bg.png'
+    bg_url = url_for('static', filename='uploads/' + bg_image)
+
+    return render_template('profile.html', user=user, bg_url=bg_url)
+
+@app.route('/edit_profile', methods=['GET', 'POST'])
+def edit_profile():
+    login = session.get('login')
+    if not login:
+        flash("Будь ласка, увійдіть у систему.")
+        return redirect(url_for('login'))
+
     conn = getConecton()
     user = conn.execute('SELECT * FROM users WHERE login = ?', (login,)).fetchone()
 
     if request.method == 'POST':
-        file = request.files['avatar']
-        if file:
-            filename = secure_filename(file.filename)
-            file.save(os.path.join(app.static_folder, 'uploads', filename))
-            conn.execute('UPDATE users SET userImage = ? WHERE login = ?', (filename, login))
-            conn.commit()
-            flash("Аватарка успішно оновлена.")
-
+        new_login = request.form['login']
         
-    conn.close()
-    
-    return render_template('profile.html', user=user)
+        avatar_file = request.files.get('avatar')
+        if avatar_file and avatar_file.filename:
+            avatar_filename = secure_filename(avatar_file.filename)
+            avatar_file.save(os.path.join(app.static_folder, 'uploads', avatar_filename))
+        else:
+            avatar_filename = user['userImage']
 
+        bg_file = request.files.get('profile_bg')
+        if bg_file and bg_file.filename:
+            bg_filename = secure_filename(bg_file.filename)
+            bg_file.save(os.path.join(app.static_folder, 'uploads', bg_filename))
+        else:
+            bg_filename = user['profileBg']
+
+        conn.execute("""
+            UPDATE users SET login = ?, userImage = ?, profileBg = ? WHERE login = ?
+        """, (new_login, avatar_filename, bg_filename, login))
+        conn.commit()
+        conn.close()
+
+        session['login'] = new_login
+
+        flash("Профіль успішно оновлено.")
+        return redirect(url_for('profile'))
+
+    conn.close()
+    return render_template('edit_profile.html', user=user)
 
 @app.route('/game/<int:game_id>')
 def game_detail(game_id):

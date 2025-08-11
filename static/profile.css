@@ -32,7 +32,11 @@ input[type="file"] {
     margin: 20px auto;
 }
 
-button {
+a {
+    text-decoration: none;
+}
+
+.edit_profile_btn {
     padding: 10px 20px;
     font-size: 16px;
     background-color: #333;
@@ -42,6 +46,6 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+.edit_profile_btn:hover {
     background-color: #575757;
 }

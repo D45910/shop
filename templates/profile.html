@@ -7,18 +7,15 @@
     <title>Профіль {{ user['login'] }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
 </head>
-<body>
+<body style="background-image: url('{{ bg_url }}'); background-size: cover; background-position: center;">
     <div class="profile-container">
         <h1>Профіль: {{ user['login'] }}</h1>
         <img src="{{ url_for('static', filename='uploads/' + (user['userImage'] or 'default.png')) }}" alt="Avatar">
         <p><strong>Дата реєстрації:</strong> {{ user['registration_date'] }}</p>
         <p><strong>Кількість завантажених ігор:</strong> {{ user['gamesDownloaded'] }}</p>
+
+        <a href="{{ url_for('edit_profile') }}" class="edit_profile_btn">Редагувати профіль</a>
         
-        <form method="POST" enctype="multipart/form-data">
-            <label for="avatar">Виберіть аватарку:</label><br>
-            <input type="file" name="avatar" id="avatar"><br><br>
-            <button type="submit">Зберегти аватарку</button>
-        </form>
     </div>
 </body>
 </html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редагування профілю</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='edit_profile.css') }}">
+</head>
+<body>
+<div class="edit-profile-container">
+    <h1>Редагування профілю</h1>
+    <form method="POST" enctype="multipart/form-data">
+        
+        <label>Ім’я користувача:</label>
+        <input type="text" name="login" value="{{ user['login'] }}" required>
+
+        <label>Аватар:</label>
+        <input type="file" name="avatar">
+
+        <label>Фон профілю:</label>
+        <input type="file" name="profile_bg">
+
+        <button href="{{url_for('profile')}}" type="submit" class="save">Зберегти зміни</button>
+    </form>
+</div>
+</body>
+</html>

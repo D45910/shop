@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oil shop</title>
+    <title>{% block title %}Oil shop{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
 </head>
 <body>
@@ -19,5 +19,9 @@
         {% endif %}
         <input class="search-box" type="text" id="search" placeholder="Пошук...">
     </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>
